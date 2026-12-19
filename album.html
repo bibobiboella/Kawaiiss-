@@ -7,107 +7,380 @@
   <title>猫咪相册 · Kawaiiss-sib</title>
   <style>
     :root {
+      color-scheme: light;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
         "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      color: #233044;
-      background: #f4f7fb;
+      color: #56667e;
+      background: #f8fbff;
+      --blue: #91b6d8;
+      --blue-deep: #667fa4;
+      --blue-pale: #edf5fd;
+      --ice: #f5faff;
+      --ink: #56667e;
+      --muted: #8393a8;
+      --line: #ccdbea;
+      --white: #fdfeff;
+      --shadow: 0 12px 34px rgb(102 127 164 / 12%);
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; }
 
-    header {
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 5% 12%, rgb(207 228 249 / 72%), transparent 28rem),
+        radial-gradient(ellipse at 96% 38%, rgb(225 215 248 / 48%), transparent 29rem),
+        radial-gradient(circle at 50% 100%, rgb(191 220 242 / 34%), transparent 34rem),
+        linear-gradient(180deg, #fbfdff 0%, #f5f9ff 68%, #f8f5fc 100%);
+    }
+
+    a { color: inherit; }
+
+    .album-header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 210px;
+      padding: 28px clamp(16px, 5vw, 72px);
+      border-bottom: 1px solid #dbe8f5;
+      background:
+        radial-gradient(circle at 12% 24%, rgb(255 255 255 / 88%) 1.2px, transparent 1.8px) 0 0 / 18px 18px,
+        linear-gradient(135deg, rgb(238 247 255 / 96%) 0%, rgb(250 253 255 / 92%) 48%, rgb(236 230 248 / 78%) 100%);
+      box-shadow: 0 8px 34px rgb(120 150 190 / 8%);
+    }
+
+    .album-header::before,
+    .album-header::after {
+      position: absolute;
+      z-index: -1;
+      color: rgb(123 164 203 / 20%);
+      font-size: clamp(90px, 14vw, 180px);
+      line-height: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 18px rgb(151 181 211 / 18%));
+    }
+
+    .album-header::before { bottom: -18px; left: 3%; content: "☾"; transform: rotate(-18deg); }
+    .album-header::after { top: 22px; right: 5%; content: "✦"; transform: rotate(12deg); }
+
+    .album-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px max(16px, calc((100vw - 1100px) / 2));
-      background: #fff;
-      border-bottom: 1px solid #e5eaf1;
+      max-width: 1500px;
+      margin: 0 auto 24px;
     }
 
-    header a, .back {
-      color: #315a91;
+    .album-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 14px;
+      border: 1px solid rgb(174 203 229 / 82%);
+      border-radius: 999px;
+      color: #66809d;
+      background: rgb(255 255 255 / 72%);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
       text-decoration: none;
+      box-shadow: 0 4px 14px rgb(102 127 164 / 9%);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
     }
 
-    header a { font-size: 14px; }
-    main { width: min(1100px, 100%); margin: 0 auto; padding: 28px 20px 48px; }
-    .intro { margin-bottom: 22px; }
-    h1 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 34px); }
-    .meta { margin: 0; color: #64748b; font-size: 14px; }
+    .album-nav a:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 8px 18px rgb(102 127 164 / 13%); }
+
+    .intro {
+      max-width: 1500px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .intro::before {
+      display: block;
+      margin-bottom: 6px;
+      color: #91abc8;
+      content: "✦　☾　♡　☾　✦";
+      font-size: 14px;
+      letter-spacing: .52em;
+      text-shadow: 0 0 12px rgb(255 255 255 / 80%);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--blue-deep);
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-shadow: 0 2px 0 #fff, 0 7px 22px rgb(103 145 184 / 20%);
+    }
+
+    .meta {
+      margin: 9px 0 0;
+      color: #7d91aa;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: clamp(12px, 2vw, 16px);
+      letter-spacing: .08em;
+    }
+
+    .lace-rule {
+      height: 18px;
+      background:
+        radial-gradient(circle at 9px 0, transparent 8px, #f8fbff 8.5px) 0 0 / 18px 18px repeat-x,
+        linear-gradient(#dbe8f5 0 1px, transparent 1px);
+    }
+
+    .petal-layer,
+    .butterfly-layer {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .butterfly-layer { z-index: 21; }
+
+    .butterfly {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--size);
+      height: calc(var(--size) * .78);
+      filter: drop-shadow(0 5px 8px rgb(120 160 199 / 16%));
+      opacity: var(--opacity);
+      animation: butterfly-drift var(--duration) ease-in-out var(--delay) infinite alternate;
+    }
+
+    .butterfly::before,
+    .butterfly::after {
+      position: absolute;
+      top: 18%;
+      width: 48%;
+      height: 70%;
+      border: 1px solid rgb(255 255 255 / 88%);
+      background:
+        radial-gradient(circle at 70% 35%, rgb(255 255 255 / 82%) 0 8%, transparent 9%),
+        linear-gradient(145deg, rgb(193 220 244 / 62%), rgb(218 205 238 / 58%));
+      content: "";
+      backdrop-filter: blur(1px);
+    }
+
+    .butterfly::before { left: 3%; border-radius: 80% 20% 70% 30%; transform-origin: right center; animation: wing-left .9s ease-in-out infinite alternate; }
+    .butterfly::after { right: 3%; border-radius: 20% 80% 30% 70%; transform-origin: left center; animation: wing-right .9s ease-in-out infinite alternate; }
+
+    @keyframes wing-left { from { transform: rotateY(12deg) rotate(-8deg); } to { transform: rotateY(58deg) rotate(8deg); } }
+    @keyframes wing-right { from { transform: rotateY(-12deg) rotate(8deg); } to { transform: rotateY(-58deg) rotate(-8deg); } }
+
+    @keyframes butterfly-drift {
+      0% { transform: translate3d(-18px, 20px, 0) rotate(-8deg); }
+      28% { transform: translate3d(38px, -28px, 0) rotate(7deg); }
+      58% { transform: translate3d(8px, 18px, 0) rotate(-3deg); }
+      100% { transform: translate3d(64px, -52px, 0) rotate(12deg); }
+    }
+
+    .petal {
+      position: absolute;
+      top: -32px;
+      width: var(--size);
+      height: calc(var(--size) * .72);
+      border-radius: 85% 12% 85% 12%;
+      background: linear-gradient(145deg, rgb(255 244 248 / 92%), rgb(244 194 211 / 70%));
+      box-shadow: 0 2px 8px rgb(196 143 174 / 12%), inset 0 0 3px rgb(255 255 255 / 80%);
+      opacity: var(--opacity);
+      transform: rotate(var(--rotation));
+      animation: petal-fall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes petal-fall {
+      0% { translate: 0 -4vh; rotate: 0deg; }
+      35% { translate: 28px 38vh; rotate: 140deg; }
+      70% { translate: -18px 74vh; rotate: 290deg; }
+      100% { translate: 34px 112vh; rotate: 430deg; }
+    }
+
+    .ribbon {
+      position: absolute;
+      z-index: 2;
+      width: 160px;
+      height: 42px;
+      border: 5px solid rgb(174 210 241 / 34%);
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      filter: drop-shadow(0 5px 8px rgb(134 169 207 / 10%));
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .ribbon-one { top: 18px; right: 18%; }
+    .ribbon-two { bottom: 18px; left: 8%; transform: scale(.72) rotate(18deg); }
+
+    main {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+      padding: 34px clamp(12px, 3vw, 36px) 48px;
+    }
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
       gap: 16px;
     }
 
     figure {
+      position: relative;
       overflow: hidden;
       margin: 0;
-      border: 1px solid #e5eaf1;
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 4px 16px rgb(35 48 68 / 6%);
+      border: 1px solid rgb(204 220 237 / 88%);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 12px 12px, rgb(200 223 244 / 48%) 1px, transparent 1.5px) 0 0 / 22px 22px,
+        linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(244 249 255 / 88%) 58%, rgb(248 244 252 / 82%));
+      box-shadow: 0 10px 30px rgb(102 127 164 / 11%), inset 0 1px 0 rgb(255 255 255 / 92%);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    figure:hover {
+      transform: translateY(-5px);
+      border-color: #b8d3ec;
+      box-shadow: 0 18px 38px rgb(102 127 164 / 16%), 0 0 24px rgb(193 214 238 / 34%);
     }
 
     figure button {
       display: block;
       width: 100%;
-      padding: 0;
+      padding: 10px 10px 0;
       border: 0;
-      background: #eef2f7;
+      background: transparent;
       cursor: zoom-in;
     }
 
     figure img {
       display: block;
       width: 100%;
-      height: 300px;
+      height: clamp(230px, 24vw, 340px);
+      border: 2px solid #fff;
+      border-radius: 16px;
       object-fit: cover;
+      box-shadow: 0 7px 18px rgb(137 96 103 / 13%);
     }
 
-    figcaption { padding: 10px 12px; color: #64748b; font-size: 13px; }
-    #notice { margin: 20px 0 0; color: #64748b; font-size: 13px; line-height: 1.6; }
-    #error { display: none; padding: 18px; border-radius: 12px; background: #fff; color: #526174; }
+    figcaption {
+      padding: 12px 14px 14px;
+      color: #8393a8;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-align: center;
+    }
+
+    #notice {
+      margin: 22px auto 0;
+      color: #8393a8;
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    #error {
+      display: none;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px dashed #b9cfdf;
+      border-radius: 18px;
+      background: linear-gradient(125deg, #eef6fd, #f7f2fb);
+      color: #667fa4;
+      text-align: center;
+    }
 
     dialog {
-      width: min(96vw, 1200px);
+      width: min(94vw, 1200px);
       max-width: none;
       max-height: 94vh;
-      padding: 12px;
-      border: 0;
-      border-radius: 14px;
-      background: #111827;
-      color: #fff;
+      padding: 14px;
+      border: 1px solid rgb(188 211 235 / 94%);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 10% 10%, rgb(213 231 249 / 58%), transparent 16rem),
+        linear-gradient(145deg, #fbfdff, #f3f7ff 58%, #f7f2fb);
+      color: var(--ink);
+      box-shadow: 0 30px 80px rgb(69 96 129 / 28%), inset 0 1px 0 rgb(255 255 255 / 94%);
     }
 
-    dialog::backdrop { background: rgb(15 23 42 / 82%); }
-    dialog img { display: block; max-width: 100%; max-height: 82vh; margin: auto; object-fit: contain; }
-    dialog form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-    dialog button { padding: 8px 12px; border: 1px solid #64748b; border-radius: 8px; color: #fff; background: #1e293b; }
+    dialog::backdrop {
+      background:
+        radial-gradient(circle at 30% 20%, rgb(255 255 255 / 18%), transparent 20rem),
+        rgb(77 104 139 / 48%);
+      backdrop-filter: blur(8px) saturate(.9);
+    }
 
-    @media (max-width: 600px) {
-      header { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
-      main { padding: 22px 14px calc(28px + env(safe-area-inset-bottom)); }
+    dialog img {
+      display: block;
+      max-width: 100%;
+      max-height: 82vh;
+      margin: auto;
+      border: 3px solid #fff;
+      border-radius: 18px;
+      object-fit: contain;
+      box-shadow: 0 10px 30px rgb(137 96 103 / 16%);
+    }
+
+    dialog form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+
+    dialog button {
+      min-height: 36px;
+      padding: 7px 13px;
+      border: 1px solid rgb(174 203 229 / 82%);
+      border-radius: 999px;
+      color: #66809d;
+      background: rgb(255 255 255 / 88%);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgb(102 127 164 / 8%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 650px) {
+      .album-header { min-height: 180px; padding: 18px 14px 24px; }
+      .album-nav { margin-bottom: 22px; }
+      .album-nav a { min-height: 36px; padding: 7px 11px; font-size: 12px; }
+      main { padding: 22px 10px calc(28px + env(safe-area-inset-bottom)); }
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      figure { border-radius: 10px; }
-      figure img { height: clamp(150px, 54vw, 250px); }
-      figcaption { padding: 8px 9px; font-size: 12px; }
+      figure { border-radius: 16px; }
+      figure button { padding: 7px 7px 0; }
+      figure img { height: clamp(150px, 54vw, 250px); border-radius: 12px; }
+      figcaption { padding: 9px 8px 10px; font-size: 11px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="back" href="./Kawaiiss-sib-族谱实时查看.html">← 返回族谱</a>
-    <a href="./">Kawaiiss-sib</a>
-  </header>
-  <main>
+  <div class="ribbon ribbon-one" aria-hidden="true"></div>
+  <div class="ribbon ribbon-two" aria-hidden="true"></div>
+  <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+  <div class="butterfly-layer" id="butterfly-layer" aria-hidden="true"></div>
+  <header class="album-header">
+    <nav class="album-nav" aria-label="相册导航">
+      <a class="back" href="./Kawaiiss-sib-族谱实时查看.html">← 返回族谱</a>
+      <a href="./">Kawaiiss-sib</a>
+    </nav>
     <section class="intro">
       <h1 id="name">猫咪相册</h1>
       <p class="meta" id="meta">正在载入照片…</p>
     </section>
+  </header>
+  <div class="lace-rule" aria-hidden="true"></div>
+  <main>
     <section class="gallery" id="gallery" aria-label="猫咪照片"></section>
     <p id="notice"></p>
     <p id="error" role="status">找不到这只猫的相册，请从族谱中的爸爸或妈妈头像进入。</p>
@@ -119,6 +392,39 @@
   <script>
     (() => {
       const catId = new URLSearchParams(location.search).get("cat");
+      const petalLayer = document.getElementById("petal-layer");
+      if (petalLayer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        for (let index = 0; index < 20; index += 1) {
+          const petal = document.createElement("span");
+          petal.className = "petal";
+          petal.style.left = `${(index * 37 + 6) % 100}%`;
+          petal.style.setProperty("--size", `${7 + (index % 5) * 2}px`);
+          petal.style.setProperty("--opacity", `${0.42 + (index % 4) * 0.12}`);
+          petal.style.setProperty("--rotation", `${index * 23}deg`);
+          petal.style.setProperty("--duration", `${12 + (index % 7) * 2}s`);
+          petal.style.setProperty("--delay", `${-index * 1.7}s`);
+          petalLayer.append(petal);
+        }
+      }
+
+      const butterflyLayer = document.getElementById("butterfly-layer");
+      if (butterflyLayer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const butterflyPositions = [
+          ["11%", "18%"], ["78%", "24%"], ["21%", "62%"],
+          ["88%", "68%"], ["62%", "82%"], ["42%", "38%"]
+        ];
+        butterflyPositions.forEach((position, index) => {
+          const butterfly = document.createElement("span");
+          butterfly.className = "butterfly";
+          butterfly.style.setProperty("--x", position[0]);
+          butterfly.style.setProperty("--y", position[1]);
+          butterfly.style.setProperty("--size", `${22 + (index % 3) * 5}px`);
+          butterfly.style.setProperty("--opacity", `${0.45 + (index % 3) * 0.12}`);
+          butterfly.style.setProperty("--duration", `${10 + (index % 4) * 2}s`);
+          butterfly.style.setProperty("--delay", `${-index * 2.3}s`);
+          butterflyLayer.append(butterfly);
+        });
+      }
       const nameHeading = document.getElementById("name");
       const meta = document.getElementById("meta");
       const gallery = document.getElementById("gallery");
