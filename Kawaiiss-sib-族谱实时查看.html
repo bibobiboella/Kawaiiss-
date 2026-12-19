@@ -3,556 +3,1043 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fff7f1">
+  <meta name="description" content="Kawaiiss-sib 大家族族谱，以粉色与奶油色记录每一支可爱的猫咪家族。">
   <title>Kawaiiss-sib 大家族族谱</title>
   <style>
     :root {
+      color-scheme: light;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
         "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      color: #704b60;
-      background: #fff3f8;
-      --pink: #e99ab8;
-      --deep-pink: #bd6f91;
-      --soft-pink: #fff8fb;
-      --lace: #f2c5d6;
+      color: #70505c;
+      background: #fffaf5;
+      --pink: #e8a5ba;
+      --pink-deep: #ad637d;
+      --pink-pale: #fff0f5;
+      --cream: #fff8e9;
+      --cream-deep: #d3aa6b;
+      --ink: #70505c;
+      --muted: #9c8185;
+      --line: #e6c6ca;
+      --white: #fffdfb;
+      --shadow: 0 12px 32px rgb(158 99 111 / 10%);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
+      min-width: 320px;
       min-height: 100vh;
-      min-height: 100dvh;
       margin: 0;
       overflow-x: hidden;
-      overflow-y: auto;
       background:
-        radial-gradient(ellipse at 10% 12%, #ffe1ed 0, transparent 26%),
-        radial-gradient(ellipse at 92% 78%, #f9e3f2 0, transparent 28%),
-        #fff8fb;
+        radial-gradient(ellipse at 2% 16%, rgb(255 224 233 / 66%), transparent 26rem),
+        radial-gradient(ellipse at 98% 38%, rgb(255 239 202 / 52%), transparent 27rem),
+        #fffaf5;
     }
 
-    header {
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+      padding: 0 clamp(12px, 3vw, 36px) 46px;
+    }
+
+    .hero {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex: none;
-      padding: 13px 22px 18px;
-      background: linear-gradient(110deg, #fffafd, #fff0f6 55%, #fffafd);
-      border-bottom: 1px solid #f4d8e4;
-      box-shadow: 0 4px 16px #b96c8812;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 52px) 18px 34px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 24%, #f8d4df 1.5px, transparent 2px) 0 0 / 18px 18px,
+        linear-gradient(135deg, #fff5f4 0%, #fff8e9 52%, #fff0f5 100%);
+      border-bottom: 1px solid #efd6d0;
     }
 
-    header::after {
+    .hero::before,
+    .hero::after {
       position: absolute;
-      right: 0;
-      bottom: -7px;
-      left: 0;
-      height: 14px;
-      background: radial-gradient(circle at 7px 0, transparent 6px, #fff8fb 6.5px) 0 0 / 14px 14px repeat-x;
-      content: "";
+      z-index: -1;
+      color: rgb(224 156 177 / 26%);
+      font-size: clamp(70px, 15vw, 190px);
+      line-height: 1;
       pointer-events: none;
+    }
+
+    .hero::before { top: 16px; left: 3%; content: "☾"; transform: rotate(-18deg); }
+    .hero::after { right: 4%; bottom: 10px; content: "♡"; transform: rotate(12deg); }
+
+    .hero-ornament {
+      margin: 0 0 6px;
+      color: #c7889d;
+      font-size: 15px;
+      letter-spacing: .52em;
     }
 
     h1 {
       margin: 0;
-      color: #a95278;
-      font-size: 19px;
+      color: var(--pink-deep);
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: clamp(27px, 5.2vw, 49px);
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-shadow: 0 1px #fff, 0 2px 8px #eab3c966;
+      letter-spacing: .1em;
+      text-shadow: 0 2px 0 #fff, 0 5px 16px rgb(185 107 133 / 18%);
     }
 
-    h1::before { content: "✦  "; color: #e7a5bf; }
-    h1::after { content: "  ✦"; color: #e7a5bf; }
+    .hero-subtitle {
+      margin: 10px 0 0;
+      color: #97747b;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: clamp(13px, 2vw, 17px);
+      letter-spacing: .1em;
+    }
 
-    .actions { display: flex; align-items: center; gap: 8px; }
-
-    button, .download {
-      display: inline-flex;
-      align-items: center;
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      min-height: 40px;
-      border: 1px solid #edc4d4;
+      gap: 8px;
+      margin-top: 21px;
+    }
+
+    .hero-nav a {
+      min-height: 38px;
+      padding: 9px 16px;
+      border: 1px solid #edcbd3;
       border-radius: 999px;
-      padding: 8px 12px;
-      color: #925b74;
-      background: linear-gradient(#fff, #fff7fa);
-      font: inherit;
+      color: #986c79;
+      background: rgb(255 253 251 / 88%);
       font-size: 13px;
       text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 2px 5px #bc769015, inset 0 1px #fff;
-      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      box-shadow: 0 3px 8px rgb(159 96 114 / 8%);
+      transition: transform .18s ease, background .18s ease;
     }
 
-    button:hover, .download:hover {
-      transform: translateY(-1px);
-      background: #fff0f6;
-      box-shadow: 0 4px 10px #bc769028, inset 0 1px #fff;
-    }
-    button:disabled { cursor: wait; opacity: 0.65; }
+    .hero-nav a:hover { transform: translateY(-2px); background: #fff; }
 
-    #status {
-      color: #a4778c;
+    .lace-rule {
+      height: 18px;
+      margin-top: -1px;
+      background:
+        radial-gradient(circle at 9px 0, transparent 8px, #fffaf5 8.5px) 0 0 / 18px 18px repeat-x,
+        linear-gradient(#efd6d0 0 1px, transparent 1px);
+    }
+
+    .birthday-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 12px;
+      max-width: 900px;
+      margin: 20px auto 30px;
+      padding: 15px 20px;
+      border: 1px solid #efd6d0;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 10px 10px, #f3d9d4 1.2px, transparent 1.6px) 0 0 / 20px 20px,
+        linear-gradient(110deg, #fff5f1, #fff9ec 52%, #fff1f5);
+      box-shadow: var(--shadow);
+    }
+
+    .birthday-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid #edc9a1;
+      border-radius: 50%;
+      color: #c18b49;
+      background: #fffaf0;
+      font-size: 23px;
+      box-shadow: 0 0 0 5px rgb(255 255 255 / 62%);
+    }
+
+    .birthday-copy strong {
+      display: block;
+      color: #a46179;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 16px;
+    }
+
+    .birthday-copy span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
       font-size: 12px;
-      white-space: nowrap;
+      line-height: 1.5;
     }
 
-    #mobile-hint { display: none; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin: 40px 0 9px;
+      color: #a46179;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: clamp(22px, 3vw, 30px);
+      letter-spacing: .06em;
+      text-align: center;
+    }
 
-    #album-shortcuts {
+    .section-heading::before,
+    .section-heading::after {
+      color: #d4a0aa;
+      font-size: .75em;
+      content: "✧";
+    }
+
+    .section-note {
+      margin: 0 auto 21px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .lineage-intro {
+      display: grid;
+      grid-template-columns: minmax(210px, 270px) 1fr;
+      align-items: center;
+      gap: 18px;
+      max-width: 1050px;
+      margin: 0 auto 19px;
+      padding: 14px;
+      border: 1px solid #e8c7c7;
+      border-radius: 24px;
+      background: linear-gradient(120deg, #fff0f5, #fff8ec);
+      box-shadow: var(--shadow);
+    }
+
+    .lineage-intro-copy {
+      padding: 4px 12px;
+      color: #967780;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .lineage-intro-copy strong { color: #a46179; }
+
+    .parent-card {
       display: flex;
       align-items: center;
       gap: 12px;
-      flex: none;
-      overflow-x: auto;
-      padding: 12px 18px;
-      background:
-        radial-gradient(circle, #f3c7d7 1px, transparent 1.5px) 0 0 / 12px 12px,
-        linear-gradient(90deg, #fffafd, #fff4f8 50%, #fffafd);
-      border-bottom: 1px dashed #e9bfd0;
-      scrollbar-color: #e7b1c6 #fff3f8;
-      scrollbar-width: thin;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid #edc7d0;
+      border-radius: 18px;
+      background: rgb(255 253 251 / 92%);
     }
 
-    #album-shortcuts h2 {
-      flex: none;
-      margin: 0;
-      color: #a35f7d;
-      font-size: 12px;
-      font-weight: 600;
+    .parent-photo {
+      position: relative;
+      flex: 0 0 auto;
+      width: 72px;
+      height: 72px;
+      overflow: visible;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: #fff1e7;
+      box-shadow: 0 0 0 1px #e8bfca, 0 4px 12px rgb(146 92 103 / 15%);
+    }
+
+    .parent-photo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .parent-photo .cat-face {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      font-size: 36px;
+    }
+
+    .parent-copy { min-width: 0; }
+
+    .parent-copy .eyebrow {
+      display: block;
+      color: #bf8a8e;
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .parent-copy strong {
+      display: block;
+      margin-top: 2px;
+      color: #a45e79;
+      font-size: 18px;
+    }
+
+    .parent-copy small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .parent-card a { text-decoration: none; }
+
+    .families {
+      display: grid;
+      gap: 14px;
+    }
+
+    .family-row {
+      display: grid;
+      grid-template-columns: 196px 42px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid #ecd2ce;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 7px 7px, rgb(225 174 180 / 22%) 1px, transparent 1.5px) right top / 16px 16px no-repeat,
+        linear-gradient(125deg, #fffdf9, #fff6f5 58%, #fff9ed);
+      box-shadow: 0 7px 22px rgb(151 94 105 / 7%);
+    }
+
+    .family-row:nth-child(even) {
+      background:
+        radial-gradient(circle at 7px 7px, rgb(225 174 180 / 22%) 1px, transparent 1.5px) right top / 16px 16px no-repeat,
+        linear-gradient(125deg, #fff8f4, #fffdf9 58%, #fff2f6);
+    }
+
+    .family-mother {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .family-mother .parent-photo { width: 62px; height: 62px; }
+    .family-mother .parent-copy strong { font-size: 15px; }
+    .family-mother .parent-copy small { font-size: 10px; }
+
+    .branch-connector {
+      position: relative;
+      height: 2px;
+      background: linear-gradient(90deg, #e1b5bc, #d5bdab);
+    }
+
+    .branch-connector::after {
+      position: absolute;
+      top: 50%;
+      right: -2px;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid #d5aaad;
+      border-right: 2px solid #d5aaad;
+      content: "";
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .year-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .year-column {
+      min-width: 0;
+      min-height: 84px;
+      padding: 7px;
+      border: 1px dashed #ead3c6;
+      border-radius: 14px;
+      background: rgb(255 253 249 / 76%);
+    }
+
+    .year-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      margin: 0 0 7px;
+      color: #bd8f68;
+      font-size: 10px;
       white-space: nowrap;
     }
 
-    #album-shortcuts h2::before { content: "♡ "; color: #dc8eac; }
+    .year-label span:last-child {
+      color: #c59ba0;
+      font-size: 9px;
+    }
 
-    #album-shortcuts nav {
+    .kitten-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .kitten-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      min-height: 56px;
+      padding: 6px;
+      border: 1px solid #efd5d7;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fff, #fff6f4);
+      box-shadow: 0 2px 6px rgb(150 102 110 / 6%);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+
+    .kitten-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgb(150 102 110 / 12%);
+    }
+
+    .kitten-avatar {
+      position: relative;
+      display: grid;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid #f1d8ce;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff3e5, #ffe9f0);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .kitten-avatar img,
+    .kitten-face {
+      grid-area: 1 / 1;
+    }
+
+    .kitten-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .kitten-copy {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .kitten-copy strong {
+      display: block;
+      overflow: hidden;
+      color: #815867;
+      font-size: 11px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kitten-copy span {
+      display: block;
+      overflow: hidden;
+      margin-top: 3px;
+      color: #a28a88;
+      font-size: 9px;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .birthday-crown {
+      position: absolute;
+      z-index: 1;
+      top: -13px;
+      left: 50%;
+      display: none;
+      color: #d7a33f;
+      font-size: 17px;
+      filter: drop-shadow(0 1px 1px rgb(128 92 38 / 22%));
+      transform: translateX(-50%) rotate(-7deg);
+    }
+
+    .kitten-card.is-birthday .birthday-crown { display: block; }
+    .kitten-card.is-birthday .kitten-avatar { border-color: #e8bf72; }
+
+    .secondary-family {
+      display: grid;
+      grid-template-columns: minmax(190px, 230px) 1fr;
+      gap: 16px;
+      align-items: stretch;
+      padding: 15px;
+      border: 1px solid #e9d7c3;
+      border-radius: 24px;
+      background: linear-gradient(125deg, #fff8ec, #fffdf9 60%, #fff2f5);
+      box-shadow: 0 7px 22px rgb(151 94 105 / 7%);
+    }
+
+    .secondary-family .year-groups { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+
+    .unassigned-records {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1050px;
+      margin: 18px auto 0;
+      padding: 16px;
+      border: 1px dashed #e6c7b2;
+      border-radius: 20px;
+      background: rgb(255 249 237 / 76%);
+    }
+
+    .unassigned-intro {
+      flex-basis: 100%;
+      margin: 0;
+      color: #9a7b71;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .roster-groups { display: grid; gap: 15px; }
+
+    .roster-group {
+      padding: 17px;
+      border: 1px solid #ead3c8;
+      border-radius: 22px;
+      background: rgb(255 253 249 / 90%);
+      box-shadow: 0 6px 20px rgb(151 94 105 / 6%);
+    }
+
+    .roster-title {
       display: flex;
       align-items: center;
       gap: 8px;
+      margin: 0 0 13px;
+      color: #a46179;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 17px;
     }
 
-    .album-shortcut {
-      display: inline-flex;
+    .roster-title small {
+      color: #aa908a;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .roster-cats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 9px;
+    }
+
+    .roster-cat {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      flex: none;
-      min-height: 40px;
-      padding: 3px 9px 3px 4px;
-      border: 1px solid #f0c9d8;
-      border-radius: 999px;
-      color: #85566d;
-      background: linear-gradient(145deg, #fff, #fff5f9);
-      font-size: 12px;
-      text-decoration: none;
-      box-shadow: 0 2px 7px #b96c8818, inset 0 1px #fff;
-      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-    }
-
-    .album-shortcut:hover {
-      transform: translateY(-2px);
-      border-color: #df9db7;
-      background: #fff0f6;
-      box-shadow: 0 5px 12px #b96c8830, inset 0 1px #fff;
-    }
-
-    .album-shortcut img {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1px #e7abc2, 0 1px 4px #a95f7a30;
-    }
-
-    main {
-      flex: none;
+      gap: 9px;
       min-width: 0;
-      width: 100%;
-      padding: 0;
-      background: linear-gradient(135deg, #fff0f6, #fdeaf2 48%, #fff6fa);
+      min-height: 58px;
+      padding: 6px 9px;
+      border: 1px solid #eee0d5;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #fff, #fff8ef);
+      text-decoration: none;
+      transition: transform .16s ease, border-color .16s ease;
     }
 
-    #viewer {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1940 / 1900;
-      border: 0;
-      border-radius: 0;
-      background: #fff;
-      box-shadow: 0 4px 18px #a95f7a18;
+    a.roster-cat:hover { transform: translateY(-2px); border-color: #e7afc0; }
+
+    .roster-avatar {
+      display: grid;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      overflow: hidden;
+      place-items: center;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: #fff0e8;
+      box-shadow: 0 0 0 1px #e7c2c3;
+      font-size: 23px;
     }
-    main:fullscreen { width: 100vw; height: 100vh; height: 100dvh; }
-    main:fullscreen #viewer {
+
+    .roster-avatar img {
       width: 100%;
       height: 100%;
-      aspect-ratio: auto;
-      box-shadow: none;
+      object-fit: cover;
     }
 
-    #message {
-      display: none;
-      max-width: 680px;
-      margin: 12vh auto;
-      padding: 28px;
-      border: 1px solid #efc6d6;
-      border-radius: 20px;
-      background: #fffafd;
-      box-shadow: 0 8px 28px #a95f7a1a;
-      line-height: 1.7;
+    .roster-copy { min-width: 0; }
+    .roster-copy strong { display: block; overflow: hidden; color: #805765; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .roster-copy span { display: block; margin-top: 3px; color: #a28a88; font-size: 10px; line-height: 1.35; }
+
+    .end-note {
+      margin: 34px 0 0;
+      color: #ae8e8d;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-align: center;
     }
 
-    #message h2 { margin-top: 0; color: #a95278; font-size: 18px; }
-    #message p { color: #806879; }
+    @media (max-width: 900px) {
+      .family-row { grid-template-columns: 164px 24px minmax(0, 1fr); gap: 8px; padding: 10px; }
+      .family-mother { flex-direction: column; text-align: center; }
+      .family-mother .parent-copy small { font-size: 10px; }
+      .year-groups { gap: 5px; }
+      .year-column { padding: 5px; }
+      .kitten-card { gap: 5px; padding: 5px; }
+      .kitten-avatar { width: 30px; height: 30px; font-size: 18px; }
+      .secondary-family { grid-template-columns: 170px 1fr; gap: 10px; }
+    }
 
-    @media (max-width: 600px) {
-      header {
-        align-items: stretch;
-        flex-direction: column;
+    @media (max-width: 650px) {
+      .page-shell { padding: 0 10px 32px; }
+      .hero { padding: 24px 12px 25px; }
+      .hero::before { top: 18px; left: -8px; font-size: 74px; }
+      .hero::after { right: 0; bottom: 12px; font-size: 76px; }
+      .hero-ornament { font-size: 12px; }
+      .hero-subtitle { max-width: 330px; margin-right: auto; margin-left: auto; line-height: 1.6; }
+      .hero-nav { gap: 6px; margin-top: 16px; }
+      .hero-nav a { min-height: 36px; padding: 8px 12px; font-size: 12px; }
+      .birthday-panel { margin: 15px auto 22px; padding: 12px; border-radius: 18px; }
+      .birthday-icon { width: 42px; height: 42px; font-size: 20px; }
+      .birthday-copy strong { font-size: 14px; }
+      .birthday-copy span { font-size: 11px; }
+      .section-heading { margin-top: 30px; font-size: 23px; }
+      .section-note { margin-bottom: 15px; font-size: 12px; }
+      .lineage-intro { grid-template-columns: 1fr; gap: 8px; padding: 11px; border-radius: 19px; }
+      .lineage-intro .parent-card { max-width: 310px; margin: auto; }
+      .lineage-intro-copy { padding: 2px 8px 5px; font-size: 12px; text-align: center; }
+      .families { gap: 11px; }
+      .family-row {
+        grid-template-columns: 1fr;
         gap: 8px;
-        padding: calc(9px + env(safe-area-inset-top)) 12px 15px;
+        padding: 11px;
+        border-radius: 19px;
       }
-
-      h1 { font-size: 16px; }
-      h1::before { content: "✧ "; }
-      h1::after { content: " ✧"; }
-
-      .actions {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 7px;
-      }
-
-      #status {
-        grid-column: 1 / -1;
-        overflow: hidden;
-        font-size: 11px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      button, .download {
-        min-height: 44px;
-        padding: 8px 10px;
-        font-size: 12px;
-      }
-
-      #mobile-hint {
-        display: block;
-        margin: 0;
-        padding: 7px 12px;
-        color: #9c7085;
-        background: #fff4f8;
-        font-size: 12px;
-        line-height: 1.4;
-        text-align: center;
-      }
-
-      #album-shortcuts {
-        gap: 8px;
-        padding: 9px 10px;
-      }
-
-      #album-shortcuts nav { gap: 6px; }
-      main { padding: 0; }
-      #viewer { width: 100%; border-radius: 0; }
-
-      body:has(main:fullscreen) header,
-      body:has(main:fullscreen) #mobile-hint,
-      body:has(main:fullscreen) #album-shortcuts { display: none; }
+      .family-mother { flex-direction: row; justify-content: flex-start; text-align: left; }
+      .family-mother .parent-photo { width: 52px; height: 52px; }
+      .family-mother .parent-copy strong { font-size: 14px; }
+      .family-mother .parent-copy small { font-size: 10px; }
+      .branch-connector { width: 2px; height: 13px; margin: -7px 0 -7px 25px; background: linear-gradient(#e1b5bc, #d5bdab); }
+      .branch-connector::after { top: auto; right: auto; bottom: -1px; left: -3px; transform: rotate(135deg); }
+      .year-groups, .secondary-family .year-groups { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 7px; }
+      .year-column { min-height: 68px; padding: 6px; border-radius: 12px; }
+      .year-label { margin-bottom: 6px; font-size: 10px; }
+      .kitten-card { min-height: 54px; }
+      .kitten-copy strong { font-size: 11px; }
+      .kitten-copy span { font-size: 9px; }
+      .secondary-family { grid-template-columns: 1fr; gap: 9px; padding: 11px; border-radius: 19px; }
+      .secondary-family .parent-card { justify-content: flex-start; }
+      .roster-group { padding: 12px; border-radius: 18px; }
+      .roster-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .roster-cat { min-height: 54px; gap: 7px; padding: 5px; }
+      .roster-avatar { width: 36px; height: 36px; font-size: 20px; }
+      .roster-copy strong { font-size: 11px; }
+      .roster-copy span { font-size: 9px; }
+      .unassigned-records { padding: 12px; }
     }
 
-    @media (max-width: 600px) and (orientation: landscape) {
-      header { gap: 5px; padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 5px; }
-      .actions { grid-template-columns: minmax(0, 1fr) auto auto auto; }
-      #status { grid-column: auto; }
-      #mobile-hint { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="hero">
+    <p class="hero-ornament" aria-hidden="true">✦　♡　☾　♡　✦</p>
     <h1>Kawaiiss-sib 大家族族谱</h1>
-    <div class="actions">
-      <span id="status" role="status">正在连接族谱…</span>
-      <button id="refresh" type="button">刷新</button>
-      <button id="fullscreen" type="button" aria-label="全屏查看族谱">全屏</button>
-      <a class="download" href="./Kawaiiss-sib-大家族族谱.drawio" download>下载 draw.io 文件</a>
-    </div>
+    <p class="hero-subtitle">星月为证，把每一份可爱的猫缘好好珍藏</p>
+    <nav class="hero-nav" aria-label="页面导航">
+      <a href="#kaka-family">咔咔的后代</a>
+      <a href="#eric-family">Eric 的后代</a>
+      <a href="#breeder-roster">种猫名录</a>
+    </nav>
   </header>
-  <p id="mobile-hint">上下滑动浏览族谱；可双指缩放</p>
-  <section id="album-shortcuts" aria-label="现役种猫相册快捷入口">
-    <h2>现役种猫 · 点击头像看相册</h2>
-    <nav aria-label="现役种猫相册"></nav>
-  </section>
-  <main>
-    <iframe id="viewer" title="Kawaiiss-sib 大家族族谱" allowfullscreen></iframe>
-    <section id="message">
-      <h2>这是族谱的在线查看页面</h2>
-      <p>请将本 HTML 文件和 <strong>Kawaiiss-sib-大家族族谱.drawio</strong> 一起发布到网站的同一目录（例如 GitHub Pages）。页面会在打开或点击刷新时读取最新族谱。</p>
-      <p>仅从电脑直接打开这个 HTML 文件时，浏览器会阻止它读取旁边的文件。发布到网站后，其他人就可以通过网页链接查看。</p>
+  <div class="lace-rule" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <section class="birthday-panel" aria-live="polite" aria-label="今日生日提示">
+      <div class="birthday-icon" aria-hidden="true">♕</div>
+      <div class="birthday-copy">
+        <strong id="birthday-title">正在寻找今天的小寿星…</strong>
+        <span id="birthday-description">每天打开族谱，看看今天有没有猫猫过生日。</span>
+      </div>
     </section>
+
+    <section id="kaka-family" aria-labelledby="kaka-heading">
+      <h2 class="section-heading" id="kaka-heading">咔咔的甜蜜家族</h2>
+      <p class="section-note">一位共同爸爸，牵起不同妈妈的温柔分支；小猫依出生年份排列。</p>
+      <div class="lineage-intro">
+        <div class="parent-card" id="kaka-root"></div>
+        <div class="lineage-intro-copy">
+          <strong>咔咔 × 五位妈妈</strong><br>
+          以下每一支都由咔咔与对应的妈妈组成。咔咔只在这里出现一次，向右展开查看各支后代。
+        </div>
+      </div>
+      <div class="families" id="kaka-branches"></div>
+      <div class="unassigned-records" id="unassigned-records"></div>
+    </section>
+
+    <section id="eric-family" aria-labelledby="eric-heading">
+      <h2 class="section-heading" id="eric-heading">Eric 的家族分支</h2>
+      <p class="section-note">按族谱里已标注的爸爸与妈妈关系整理。</p>
+      <div class="lineage-intro">
+        <div class="parent-card" id="eric-root"></div>
+        <div class="lineage-intro-copy">
+          <strong>Eric 的后代分支</strong><br>
+          洛洛、禾悠、千千与贝贝按族谱现有的母猫分支展示。
+        </div>
+      </div>
+      <div class="families" id="eric-branches"></div>
+      <div class="unassigned-records" id="eric-unassigned"></div>
+    </section>
+
+    <section id="breeder-roster" aria-labelledby="roster-heading">
+      <h2 class="section-heading" id="roster-heading">闪闪发亮的种猫名录</h2>
+      <p class="section-note">现役、预备役与退役猫咪都在这里留下了名字；有相册的头像可以点击查看。</p>
+      <div class="roster-groups" id="roster-groups"></div>
+    </section>
+    <p class="end-note" aria-hidden="true">✧ 由爱意、星星与软绵绵的猫毛编织而成 ✧</p>
   </main>
+
   <script>
     (() => {
-      const diagramPath = "./Kawaiiss-sib-大家族族谱.drawio";
-      const status = document.getElementById("status");
-      const viewer = document.getElementById("viewer");
-      const message = document.getElementById("message");
-      const refreshButton = document.getElementById("refresh");
-      const fullscreenButton = document.getElementById("fullscreen");
-      const albumNav = document.querySelector("#album-shortcuts nav");
-      let previousVersion = "";
-      let requestInProgress = false;
-      let pendingDiagramXML = "";
+      const years = [2023, 2024, 2025, 2026];
+      const cats = [
+        { name: "猪呜", birthday: "2024/12/13", city: "苏州", gender: "男", mother: "xixi" },
+        { name: "椰椰", birthday: "2025/10/24", city: "东京", gender: "女", mother: "xixi" },
+        { name: "雪糕", birthday: "2024/12/13", city: "东京", mother: "xixi" },
+        { name: "万岁", birthday: "2025/10/24", city: "新加坡", mother: "xixi" },
+        { name: "乌咪", birthday: "2024/12/13", city: "东京", gender: "男", mother: "xixi" },
+        { name: "雪梨", birthday: "2024/08/17", city: "东京", gender: "女", mother: "tangtang" },
+        { name: "松饼", birthday: "2024/05/24", city: "东京", gender: "男", mother: "duoduo" },
+        { name: "lindy", birthday: "2023/04/28", city: "日本東京", gender: "女", mother: "youyou" },
+        { name: "拌拌", birthday: "2023/04/28", city: "大阪", mother: "youyou" },
+        { name: "查理", birthday: "2025/07/27", city: "东京", mother: "youyou" },
+        { name: "白白", birthday: "2025/05/22", city: "日本", gender: "男", mother: "jiumi" },
+        { name: "瑞瑞", birthday: "2025/05/22", city: "湖南", mother: "jiumi" },
+        { name: "星糖", birthday: "2026/06/14", city: "东京", gender: "女", mother: "jiumi" },
+        { name: "翘翘", birthday: "2026/06/06", city: "大阪", gender: "女", mother: "duoduo" },
+        { name: "露娜", birthday: "2025/05/27", city: "大阪（现役）", mother: "duoduo" },
+        { name: "薏米", birthday: "2025/05/27", city: "广州", mother: "duoduo" },
+        { name: "肥嘟嘟", birthday: "2026/06/06", city: "宁波", mother: "duoduo" },
+        { name: "奶糖", birthday: "2025/05/27", city: "东京", gender: "女", mother: "duoduo" },
+        { name: "ciri", birthday: "2026/05/28", city: "日本神奈川", gender: "女", mother: "tangtang" },
+        { name: "炖炖", birthday: "2023/04/13", city: "大阪", mother: "tangtang" },
+        { name: "扣扣", birthday: "2023/11/26", city: "东京", mother: "tangtang" },
+        { name: "雪饼", birthday: "2023/11/26", city: "千叶", gender: "男", mother: "tangtang" },
+        { name: "毛球", birthday: "2026/05/28", city: "札幌", mother: "tangtang" },
+        { name: "千千", birthday: "2025/09/13", city: "上海", mother: "blueberry", father: "eric" },
+        { name: "洛洛", birthday: "2024/04/07", city: "大阪", mother: "nana", father: "eric" },
+        { name: "禾悠", birthday: "2025/05/30", city: "京都", mother: "nana", father: "eric" },
+        { name: "贝贝", birthday: "2024/04/24", city: "东京", mother: "youyou", father: "eric" },
+        { name: "チヂミ虎崽", birthday: "2023/09/18", city: "横滨", mother: "duoduo" }
+      ];
 
-      fetch("./albums.json", { cache: "no-store" })
-        .then(response => {
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          return response.json();
-        })
-        .then(albums => {
-          Object.entries(albums)
-            .filter(([, album]) => album.role.includes("现役"))
-            .forEach(([id, album]) => {
-              const link = document.createElement("a");
-              link.className = "album-shortcut";
-              link.href = `./album.html?cat=${encodeURIComponent(id)}`;
-              link.setAttribute("aria-label", `打开${album.name}的相册`);
+      const parents = {
+        kaka: { name: "咔咔", role: "种公 · 现役 · 大阪", photo: "./相册/咔咔/kaka.jpg", album: "kaka" },
+        eric: { name: "Eric", role: "种公 · 现役 · 大阪", photo: "./相册/Eric/eric.jpg", album: "eric" },
+        xixi: { name: "溪溪", role: "现役 · 大阪", photo: "./相册/溪溪/xixi.jpg", album: "xixi" },
+        youyou: { name: "悠悠", role: "退役 · 仙台", photo: "./相册/悠悠/youyou.jpg", album: "youyou" },
+        jiumi: { name: "啾咪", role: "现役 · 大阪", photo: "./相册/啾咪/jiumi.jpg", album: "jiumi" },
+        duoduo: { name: "玛奇朵（朵朵）", role: "现役 · 大阪", photo: "./相册/朵朵/duoduo.jpg", album: "duoduo" },
+        tangtang: { name: "糖糖（焦糖）", role: "现役 · 大阪", photo: "./相册/糖糖/tangtang.jpg", album: "tangtang" },
+        blueberry: { name: "蓝莓", role: "现役 · 大阪", photo: "./相册/蓝莓/蓝莓.jpg", album: "blueberry" },
+        nana: { name: "娜娜", role: "退役 · 大阪", photo: "./相册/娜娜/nana.jpg", album: "nana" },
+        chacha: { name: "茶茶（飞飞）", role: "退役 · 大阪", photo: "./相册/茶茶（飞飞）.jpg" },
+        aoli: { name: "奥莉", role: "退役 · 大阪", photo: "./相册/奥莉.jpg" },
+        bru: { name: "布鲁", role: "预备役 · 大阪", photo: "./相册/布鲁.jpg" },
+        yingying: { name: "樱樱", role: "预备役 · 大阪", photo: "./相册/樱樱.jpg" },
+        xiya: { name: "希娅", role: "预备役 · 大阪", photo: "./相册/希娅.jpg" },
+        naiyu: { name: "奶芋", role: "预备役 · 大阪", photo: "./相册/奶芋.jpg" },
+        milan: { name: "米兰", role: "种公 · 现役 · 大阪", photo: "./相册/米兰/米兰.jpg", album: "milan" },
+        juanjuan: { name: "卷卷", role: "种母 · 现役", photo: "./相册/卷卷/卷卷.jpg", album: "juanjuan" },
+        luna: { name: "露娜", role: "种母 · 现役", photo: "./相册/露娜/露娜.jpg", album: "luna" }
+      };
 
-              const image = document.createElement("img");
-              image.src = album.photos[0].src;
-              image.alt = "";
-              link.append(image, document.createTextNode(album.name));
-              albumNav.append(link);
-            });
-        })
-        .catch(error => {
-          console.error("加载现役种猫相册入口失败", error);
-          albumNav.textContent = "相册入口加载失败，请刷新页面";
-        });
+      const branches = [
+        { mother: "xixi", father: "kaka" },
+        { mother: "youyou", father: "kaka" },
+        { mother: "jiumi", father: "kaka" },
+        { mother: "duoduo", father: "kaka" },
+        { mother: "tangtang", father: "kaka" }
+      ];
 
-      if (location.protocol === "file:") {
-        viewer.hidden = true;
-        message.style.display = "block";
-        status.textContent = "尚未发布到网站";
-        refreshButton.disabled = true;
-        fullscreenButton.disabled = true;
-        return;
-      }
-
-      const diagramUrl = new URL(diagramPath, location.href);
-
-      function getCellGeometry(cell, cellsById, visited = new Set()) {
-        const id = cell.getAttribute("id");
-        if (id && visited.has(id)) return null;
-        if (id) visited.add(id);
-
-        const geometry = Array.from(cell.children).find(child => child.localName === "mxGeometry");
-        if (!geometry) return null;
-
-        let x = Number(geometry.getAttribute("x")) || 0;
-        let y = Number(geometry.getAttribute("y")) || 0;
-        const parent = cellsById.get(cell.getAttribute("parent"));
-        if (parent && parent.getAttribute("id") !== "1") {
-          const parentGeometry = getCellGeometry(parent, cellsById, visited);
-          if (parentGeometry) {
-            x += parentGeometry.x;
-            y += parentGeometry.y;
-          }
+      const breederGroups = [
+        {
+          title: "现役 · 大阪",
+          cats: [
+            ["咔咔", "kaka"], ["Eric", "eric"], ["米兰", "milan"], ["糖糖（焦糖）", "tangtang"],
+            ["玛奇朵（朵朵）", "duoduo"], ["啾咪", "jiumi"], ["卷卷", "juanjuan"], ["蓝莓", "blueberry"],
+            ["露娜", "luna"], ["溪溪", "xixi"]
+          ]
+        },
+        {
+          title: "预备役 · 大阪",
+          cats: [["布鲁", "bru"], ["樱樱", "yingying"], ["希娅", "xiya"], ["奶芋", "naiyu"]]
+        },
+        {
+          title: "退役",
+          cats: [["娜娜 · 大阪", "nana"], ["悠悠 · 仙台", "youyou"], ["茶茶（飞飞）· 大阪", "chacha"], ["奥莉 · 大阪", "aoli"]]
         }
+      ];
 
-        return {
-          x,
-          y,
-          width: Number(geometry.getAttribute("width")) || 0,
-          height: Number(geometry.getAttribute("height")) || 0
-        };
-      }
-
-      function addBirthdayCrowns(xml) {
-        const diagram = new DOMParser().parseFromString(xml, "application/xml");
-        if (diagram.querySelector("parsererror")) {
-          throw new Error("族谱文件不是有效的 XML");
-        }
-
-        const graph = diagram.querySelector("mxGraphModel");
-        const root = graph?.querySelector("root");
-        if (!root) throw new Error("族谱文件中没有可显示的图表");
-
-        const cells = Array.from(graph.getElementsByTagName("mxCell"));
-        const cellsById = new Map(cells.map(cell => [cell.getAttribute("id"), cell]));
-        const today = new Date();
-        const todayKey = `${today.getMonth() + 1}/${today.getDate()}`;
-        const datedCells = cells.filter(cell => {
-          const birthday = cell.getAttribute("value")?.match(/(?:19|20)\d{2}\/(\d{1,2})\/(\d{1,2})/);
-          return birthday && `${Number(birthday[1])}/${Number(birthday[2])}` === todayKey;
-        });
-
-        if (!datedCells.length) return { xml, names: [] };
-
-        const images = cells.filter(cell => {
-          if (cell.getAttribute("vertex") !== "1") return false;
-          const style = cell.getAttribute("style") || "";
-          return /(?:^|;)shape=image(?:;|$)/.test(style);
-        }).map(cell => ({
-          cell,
-          geometry: getCellGeometry(cell, cellsById)
-        })).filter(image => image.geometry);
-
-        const names = [];
-        for (const [index, cell] of datedCells.entries()) {
-          const label = new DOMParser()
-            .parseFromString(cell.getAttribute("value") || "", "text/html")
-            .body.textContent.trim();
-          const birthdayMatch = label.match(/((?:19|20)\d{2})\/(\d{1,2})\/(\d{1,2})/);
-          const geometry = getCellGeometry(cell, cellsById);
-          if (!birthdayMatch || !geometry) continue;
-
-          const nearestImage = images
-            .map(image => ({
-              ...image,
-              distance: Math.hypot(image.geometry.x - geometry.x, image.geometry.y - geometry.y)
-            }))
-            .sort((a, b) => a.distance - b.distance)[0];
-          const hasNearbyImage = nearestImage && nearestImage.distance <= 24;
-          const target = hasNearbyImage ? nearestImage.geometry : geometry;
-          const crown = diagram.createElement("mxCell");
-          crown.setAttribute("id", `birthday-crown-${index}-${cell.getAttribute("id") || "cat"}`);
-          crown.setAttribute("parent", "1");
-          crown.setAttribute("value", "👑");
-          crown.setAttribute("vertex", "1");
-          crown.setAttribute(
-            "style",
-            "text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=30;fontStyle=1;fontColor=#D49A28;"
-          );
-
-          const crownGeometry = diagram.createElement("mxGeometry");
-          crownGeometry.setAttribute("x", String(target.x + (hasNearbyImage ? target.width / 2 - 18 : geometry.width / 2 - 18)));
-          crownGeometry.setAttribute("y", String(target.y - 29));
-          crownGeometry.setAttribute("width", "36");
-          crownGeometry.setAttribute("height", "28");
-          crownGeometry.setAttribute("as", "geometry");
-          crown.append(crownGeometry);
-          root.append(crown);
-
-          const catName = label.slice(0, birthdayMatch.index).trim();
-          if (catName) names.push(catName);
-        }
-
-        return {
-          xml: new XMLSerializer().serializeToString(graph),
-          names
-        };
-      }
-
-      async function showDiagram(version) {
-        const source = new URL(diagramUrl);
-        source.searchParams.set("_refresh", version || Date.now().toString());
-        const response = await fetch(source, { cache: "no-store" });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const birthdayDiagram = addBirthdayCrowns(await response.text());
-
-        if (birthdayDiagram.names.length) {
-          pendingDiagramXML = birthdayDiagram.xml;
-          const params = new URLSearchParams({
-            embed: "1",
-            proto: "json",
-            spin: "1",
-            noSaveBtn: "1",
-            noExitBtn: "1",
-            chrome: "0",
-            ui: "min",
-            refresh: Date.now().toString()
-          });
-          viewer.src = `https://embed.diagrams.net/?${params.toString()}`;
-          status.textContent = `在线查看 · 今天是${birthdayDiagram.names.join("、")}的生日`;
-          return;
-        }
-
-        pendingDiagramXML = "";
-        const border = window.matchMedia("(max-width: 600px), (pointer: coarse)").matches
-          ? "15"
-          : "60";
-        const params = new URLSearchParams({
-          lightbox: "1",
-          layers: "1",
-          nav: "1",
-          links: "1",
-          border,
-          url: source.href
-        });
-        viewer.src = `https://viewer.diagrams.net/?${params.toString()}`;
-        status.textContent = "在线查看 · 打开或点击刷新时更新";
-      }
-
-      window.addEventListener("message", event => {
-        if (event.origin !== "https://embed.diagrams.net" || event.source !== viewer.contentWindow) return;
-        let data;
-        try {
-          data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
-        } catch {
-          return;
-        }
-        if (data?.event === "init" && pendingDiagramXML) {
-          viewer.contentWindow.postMessage(
-            JSON.stringify({ action: "load", xml: pendingDiagramXML }),
-            event.origin
-          );
-        }
+      const kittenFace = "🐱";
+      const kittenPhotos = {
+        "猪呜": "./相册/猪呜.png",
+        "椰椰": "./相册/椰椰.jpg",
+        "雪糕": "./相册/雪糕.png",
+        "万岁": "./相册/万岁.jpg",
+        "乌咪": "./相册/呜咪.png",
+        "雪梨": "./相册/雪梨.png",
+        "松饼": "./相册/松饼.png",
+        "lindy": "./相册/lindy.png",
+        "拌拌": "./相册/拌拌.jpg",
+        "查理": "./相册/查理.png",
+        "白白": "./相册/白白.png",
+        "瑞瑞": "./相册/瑞瑞.png",
+        "星糖": "./相册/星糖.png",
+        "露娜": "./相册/露娜.jpg",
+        "薏米": "./相册/薏米.png",
+        "奶糖": "./相册/奶糖.png",
+        "扣扣": "./相册/扣扣.png",
+        "炖炖": "./相册/炖炖.jpg",
+        "雪饼": "./相册/雪饼.png",
+        "千千": "./相册/千千.png",
+        "洛洛": "./相册/洛洛.png",
+        "禾悠": "./相册/禾悠.jpg",
+        "贝贝": "./相册/贝贝.png",
+        "チヂミ虎崽": "./相册/虎崽.png"
+      };
+      const today = new Date();
+      const todayKey = `${today.getMonth() + 1}/${today.getDate()}`;
+      const birthdayCats = cats.filter(cat => {
+        const [, month, day] = cat.birthday.split("/").map(Number);
+        return `${month}/${day}` === todayKey;
       });
 
-      async function checkForUpdate(force = false) {
-        if (requestInProgress) return;
-        requestInProgress = true;
-        refreshButton.disabled = true;
-        try {
-          const response = await fetch(diagramUrl, {
-            method: "HEAD",
-            cache: "no-store"
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const version = response.headers.get("etag")
-            || response.headers.get("last-modified")
-            || response.headers.get("content-length")
-            || "available";
-          if (force || version !== previousVersion) {
-            previousVersion = version;
-            await showDiagram(version);
-          }
-        } catch (error) {
-          console.error("加载族谱失败", error);
-          status.textContent = "暂时无法读取族谱文件；请确认 HTML 和 draw.io 文件已一起发布";
-        } finally {
-          requestInProgress = false;
-          refreshButton.disabled = false;
-        }
+      const birthdayTitle = document.getElementById("birthday-title");
+      const birthdayDescription = document.getElementById("birthday-description");
+      if (birthdayCats.length) {
+        birthdayTitle.textContent = `今天是${birthdayCats.map(cat => cat.name).join("、")}的生日！`;
+        birthdayDescription.textContent = "给今天的小寿星送上一颗小星星吧，皇冠已经戴好啦。";
+      } else {
+        birthdayTitle.textContent = "今天没有猫猫生日，愿你也有甜甜的一天";
+        birthdayDescription.textContent = `今天是 ${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日；生日皇冠会在小猫生日当天自动出现。`;
       }
 
-      refreshButton.addEventListener("click", () => checkForUpdate(true));
-      fullscreenButton.addEventListener("click", async () => {
-        try {
-          if (document.fullscreenElement) {
-            await document.exitFullscreen();
-          } else if (document.querySelector("main").requestFullscreen) {
-            await document.querySelector("main").requestFullscreen();
+      function makeParentCard(parentId, eyebrow, extraClass = "") {
+        const parent = parents[parentId];
+        const card = document.createElement("div");
+        card.className = `parent-card ${extraClass}`.trim();
+        const photo = document.createElement("div");
+        photo.className = "parent-photo";
+        const copy = document.createElement("div");
+        copy.className = "parent-copy";
+        const label = document.createElement("span");
+        label.className = "eyebrow";
+        label.textContent = eyebrow;
+        const name = document.createElement("strong");
+        name.textContent = parent.name;
+        const role = document.createElement("small");
+        role.textContent = parent.role;
+        copy.append(label, name, role);
+
+        const image = document.createElement("img");
+        image.src = parent.photo;
+        image.alt = `${parent.name}的头像`;
+        image.loading = "lazy";
+        image.addEventListener("error", () => {
+          const fallback = document.createElement("span");
+          fallback.className = "cat-face";
+          fallback.textContent = kittenFace;
+          photo.replaceChildren(fallback);
+        }, { once: true });
+        photo.append(image);
+
+        if (parent.album) {
+          const link = document.createElement("a");
+          link.href = `./album.html?cat=${encodeURIComponent(parent.album)}`;
+          link.setAttribute("aria-label", `打开${parent.name}的相册`);
+          link.append(photo);
+          card.append(link, copy);
+        } else {
+          card.append(photo, copy);
+        }
+        return card;
+      }
+
+      function makeKittenCard(cat) {
+        const card = document.createElement("article");
+        card.className = "kitten-card";
+        card.dataset.name = cat.name.toLocaleLowerCase();
+        card.dataset.birthday = cat.birthday;
+        const avatar = document.createElement("span");
+        avatar.className = "kitten-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        const crown = document.createElement("span");
+        crown.className = "birthday-crown";
+        crown.textContent = "♛";
+        const face = document.createElement("span");
+        face.className = "kitten-face";
+        face.textContent = kittenFace;
+        avatar.append(crown, face);
+        const photo = kittenPhotos[cat.name];
+        if (photo) {
+          const image = document.createElement("img");
+          image.src = photo;
+          image.alt = "";
+          image.loading = "lazy";
+          image.addEventListener("error", () => {
+            image.remove();
+            face.hidden = false;
+          }, { once: true });
+          avatar.append(image);
+          face.hidden = true;
+        }
+
+        const copy = document.createElement("span");
+        copy.className = "kitten-copy";
+        const name = document.createElement("strong");
+        name.textContent = cat.name;
+        const detail = document.createElement("span");
+        detail.textContent = [cat.birthday, cat.gender, cat.city].filter(Boolean).join(" · ");
+        detail.title = detail.textContent;
+        copy.append(name, detail);
+        card.append(avatar, copy);
+
+        if (birthdayCats.includes(cat)) {
+          card.classList.add("is-birthday");
+          card.setAttribute("aria-label", `${cat.name}，今天生日`);
+        } else {
+          card.setAttribute("aria-label", `${cat.name}，${detail.textContent}`);
+        }
+        return card;
+      }
+
+      function makeYearGroups(familyCats) {
+        const groups = document.createElement("div");
+        groups.className = "year-groups";
+        for (const year of years) {
+          const yearCats = familyCats.filter(cat => Number(cat.birthday.slice(0, 4)) === year);
+          if (!yearCats.length) continue;
+          const column = document.createElement("section");
+          column.className = "year-column";
+          column.setAttribute("aria-label", `${year} 年出生的小猫`);
+          const label = document.createElement("h4");
+          label.className = "year-label";
+          const yearText = document.createElement("span");
+          yearText.textContent = `${year} 年`;
+          const count = document.createElement("span");
+          count.textContent = `${yearCats.length}只`;
+          label.append(yearText, count);
+          const list = document.createElement("div");
+          list.className = "kitten-list";
+          yearCats.forEach(cat => list.append(makeKittenCard(cat)));
+          column.append(label, list);
+          groups.append(column);
+        }
+        return groups;
+      }
+
+      document.getElementById("kaka-root").replaceWith(makeParentCard("kaka", "共同爸爸 · 咔咔"));
+      for (const branch of branches) {
+        const familyCats = cats.filter(cat => cat.mother === branch.mother && (cat.father || "kaka") === branch.father);
+        const row = document.createElement("article");
+        row.className = "family-row";
+        row.setAttribute("aria-label", `${parents[branch.mother].name}的后代分支`);
+        const mother = makeParentCard(branch.mother, "妈妈分支", "family-mother");
+        const connector = document.createElement("span");
+        connector.className = "branch-connector";
+        connector.setAttribute("aria-hidden", "true");
+        row.append(mother, connector, makeYearGroups(familyCats));
+        document.getElementById("kaka-branches").append(row);
+      }
+
+      const unassignedCats = cats.filter(cat => !cat.mother && cat.father !== "eric");
+      if (unassignedCats.length) {
+        const section = document.getElementById("unassigned-records");
+        const note = document.createElement("p");
+        note.className = "unassigned-intro";
+        note.textContent = "以下记录在现有族谱中没有明确的妈妈连线，先单独收录，不擅自归入其他分支。";
+        section.append(note, ...unassignedCats.map(makeKittenCard));
+      } else {
+        document.getElementById("unassigned-records").remove();
+      }
+
+      document.getElementById("eric-root").replaceWith(makeParentCard("eric", "种公 · Eric"));
+      const ericBranches = [
+        { mother: "nana", cats: cats.filter(cat => cat.father === "eric" && cat.mother === "nana") },
+        { mother: "blueberry", cats: cats.filter(cat => cat.father === "eric" && cat.mother === "blueberry") },
+        { mother: "youyou", cats: cats.filter(cat => cat.father === "eric" && cat.mother === "youyou") }
+      ];
+      for (const branch of ericBranches) {
+        const row = document.createElement("article");
+        row.className = "secondary-family";
+        row.setAttribute("aria-label", `Eric与${parents[branch.mother].name}的后代`);
+        const mother = makeParentCard(branch.mother, "妈妈 · 与 Eric 的分支");
+        row.append(mother, makeYearGroups(branch.cats));
+        document.getElementById("eric-branches").append(row);
+      }
+
+      const ericUnassigned = cats.filter(cat => cat.father === "eric" && !cat.mother);
+      if (ericUnassigned.length) {
+        const section = document.getElementById("eric-unassigned");
+        const note = document.createElement("p");
+        note.className = "unassigned-intro";
+        note.textContent = "爸爸为 Eric；妈妈资料暂未标注。";
+        section.append(note, ...ericUnassigned.map(makeKittenCard));
+      } else {
+        document.getElementById("eric-unassigned").remove();
+      }
+
+      const roster = document.getElementById("roster-groups");
+      for (const group of breederGroups) {
+        const section = document.createElement("section");
+        section.className = "roster-group";
+        const heading = document.createElement("h3");
+        heading.className = "roster-title";
+        heading.textContent = group.title;
+        const list = document.createElement("div");
+        list.className = "roster-cats";
+
+        for (const [name, parentId] of group.cats) {
+          const parent = parentId ? parents[parentId] : null;
+          const item = document.createElement(parent?.album ? "a" : "div");
+          item.className = "roster-cat";
+          if (parent?.album) item.href = `./album.html?cat=${encodeURIComponent(parent.album)}`;
+          const avatar = document.createElement("span");
+          avatar.className = "roster-avatar";
+          avatar.setAttribute("aria-hidden", "true");
+          const copy = document.createElement("span");
+          copy.className = "roster-copy";
+          const catName = document.createElement("strong");
+          catName.textContent = name;
+          const role = document.createElement("span");
+          role.textContent = parent?.role || group.title;
+
+          if (parent?.photo) {
+            const image = document.createElement("img");
+            image.src = parent.photo;
+            image.alt = "";
+            image.loading = "lazy";
+            image.addEventListener("error", () => { avatar.textContent = kittenFace; }, { once: true });
+            avatar.append(image);
           } else {
-            status.textContent = "此浏览器不支持全屏；可横屏并双指缩放查看";
+            avatar.textContent = kittenFace;
           }
-        } catch {
-          status.textContent = "无法进入全屏；可横屏并双指缩放查看";
+          copy.append(catName, role);
+          item.append(avatar, copy);
+          if (parent?.album) item.setAttribute("aria-label", `打开${name}的相册`);
+          list.append(item);
         }
-      });
-      document.addEventListener("fullscreenchange", () => {
-        fullscreenButton.textContent = document.fullscreenElement ? "退出全屏" : "全屏";
-      });
-      checkForUpdate(true);
+        section.append(heading, list);
+        roster.append(section);
+      }
     })();
   </script>
 </body>
